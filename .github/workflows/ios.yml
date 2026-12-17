@@ -110,7 +110,7 @@ jobs:
         with:
           max_attempts: 3
           timeout_minutes: 60
-          command: brew tap wix/brew && brew install applesimutils && applesimutils --list
+          command: brew tap wix/brew && brew trust --formula wix/brew/applesimutils && brew install applesimutils && applesimutils --list
           retry_wait_seconds: 15
       #- uses: douglascamata/setup-docker-macos-action@8d5fa43892aed7eee4effcdea113fd53e4d4bf83
       #  if: matrix.default-environment == 'prod' && steps.compare.outputs.equals != 'true'
