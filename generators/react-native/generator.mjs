@@ -180,6 +180,8 @@ export default class extends BaseApplicationGenerator {
       fixes({ application }) {
         application.blueprintPackageVersion = application.blueprints.find(bp => bp.name === 'generator-jhipster-react-native').version;
         application.reactNativeAppNameKebabCase = kebabCase(application.baseName);
+        application.prettierFolders.push('app/**/', 'test/**/', 'e2e/**/', '.storybook/**/');
+        application.prettierExtensions.push('tsx');
       },
       dependencies({ application }) {
         // The blueprint's versions win over generator-jhipster's, and Expo's win over the blueprint's.
