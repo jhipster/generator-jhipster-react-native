@@ -50,7 +50,7 @@ function <%= entityNameCapitalized %>Screen(props) {
 
   // Show this when data is empty
   const renderEmpty = () =>
-    <AlertMessage title='No <%= entityNamePlural %> Found' show={!fetching} />
+    <AlertMessage title='No <%= entityNamePluralHumanized %> Found' show={!fetching} />
 
   const keyExtractor = (item, index) => `${index}`
 

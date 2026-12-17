@@ -5,7 +5,7 @@
   "keywords": [
     "yeoman-generator",
     "jhipster-blueprint",
-    "jhipster-8",
+    "jhipster-9",
     "react-native",
     "expo"
   ],
@@ -33,12 +33,12 @@
     "generators",
     "!**/__*",
     "!**/*.snap",
-    "!**/*.spec.?(c|m)js"
+    "!**/*.spec.?(c|m)?(j|t)s"
   ],
   "scripts": {
     "ejslint": "ejslint generators/**/*.ejs",
     "jsdoc": "jsdoc --configure jsdoc-conf.json",
-    "lint": "eslint .",
+    "lint": "eslint",
     "lint-fix": "npm run ejslint && npm run lint -- --fix",
     "lint-staged": "lint-staged",
     "prepare": "husky install",
@@ -59,28 +59,29 @@
     "*.js": "npm run lint --"
   },
   "dependencies": {
-    "chalk": "^4.1.2",
-    "generator-jhipster": "8.10.0",
-    "lodash-es": "^4.17.21",
-    "semver": "^7.6.0"
+    "chalk": "4.1.2",
+    "generator-jhipster": "9.5.0",
+    "lodash-es": "4.18.1",
+    "semver": "7.7.1"
   },
   "devDependencies": {
     "ejs-lint": "2.0.1",
-    "eslint": "9.23.0",
-    "eslint-config-prettier": "10.1.1",
-    "eslint-plugin-prettier": "5.2.5",
-    "globals": "16.0.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-prettier": "5.5.7",
+    "globals": "17.15.0",
     "husky": "8.0.3",
+    "jiti": "2.7.0",
     "jsdoc": "4.0.2",
     "lint-staged": "15.2.2",
-    "prettier": "3.5.3",
-    "prettier-plugin-packagejson": "2.5.10",
-    "vitest": "3.1.1",
-    "yeoman-test": ">=8.2.0"
+    "prettier": "3.10.2",
+    "prettier-plugin-packagejson": "3.1.0",
+    "vitest": "5.1.2",
+    "yeoman-test": "11.8.2"
   },
   "engines": {
-    "generator-jhipster": "^8.10.0",
-    "node": "^18.19.0 || >= 20.6.1",
+    "generator-jhipster": "9.5.0",
+    "node": "^22.18.0 || >=24.11.0",
     "npm": ">=7"
   }
 }

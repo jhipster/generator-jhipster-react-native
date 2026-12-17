@@ -138,13 +138,6 @@
     "typescript": null,
     "typescript-eslint": null
   },
-  <%_ if (!skipCommitHook) { _%>
-  "lint-staged": {
-    "{,app/**/,test/**/}*.{js,json,yml,md,ts,tsx}": [
-      "prettier --write"
-    ]
-  },
-  <%_ } _%>
   "jest": {
     "testMatch": [
       "**/test/**/*.js",

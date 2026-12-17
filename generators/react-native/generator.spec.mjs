@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { defaultHelpers as helpers, result } from 'generator-jhipster/testing';
+
 import expectedFiles from '../../test/expected-files.js';
 
 const SUB_GENERATOR = 'react-native';
@@ -16,16 +17,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'jwt',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: false,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {
@@ -53,16 +53,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'jwt',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: false,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {
@@ -90,16 +89,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'oauth2',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: false,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {
@@ -127,16 +125,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'jwt',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: true,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {
@@ -164,16 +161,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'jwt',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: true,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {
@@ -201,16 +197,15 @@ describe('SubGenerator reactNative of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           force: false,
-          blueprint: ['react-native'],
           appDir: false,
           ignoreNeedlesError: true,
           authenticationType: 'oauth2',
         })
-        .withYoRcConfig('generator-jhipster-react-native', {
+        .withBlueprintConfig({
           detox: true,
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint();
     });
 
     it('should succeed', () => {

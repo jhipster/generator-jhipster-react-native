@@ -27,7 +27,7 @@
       }
     },
     "githubWorkflows": true,
-    "jhipsterVersion": "8.10.0",
+    "jhipsterVersion": "9.5.0",
     "js": false,
     "localBlueprint": false,
     "packageJsonType": "module",

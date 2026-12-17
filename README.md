@@ -33,7 +33,7 @@
 
 ### Requirements
 
-- Node LTS v20+
+- Node.js 22.18+ or 24.11+ (required by JHipster 9)
   - Verify version with `node -v`
 - [generator-jhipster-react-native](https://github.com/jhipster/generator-jhipster-react-native) installed
   - Install with `npm install -g generator-jhipster-react-native`

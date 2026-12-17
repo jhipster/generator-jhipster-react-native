@@ -10,8 +10,10 @@ if [ -d "../backend" ]; then
 else
   echo "Using JHipster for Generation. Both backend and frontend will be generated."
   mkdir ../backend && cd ../backend
-  rnhipster jdl ../${JHI_REACT_NATIVE_APP_NAME}.jdl \
-  --defaults --no-insight --skip-git    
+  # generator-jhipster 9 only reads JDL files inside the destination folder
+  cp ../${JHI_REACT_NATIVE_APP_NAME}.jdl .
+  rnhipster jdl ${JHI_REACT_NATIVE_APP_NAME}.jdl \
+  --defaults --no-insight --skip-git
   # list backend files
   echo "Listing files in directory: ../backend"
   ls -al

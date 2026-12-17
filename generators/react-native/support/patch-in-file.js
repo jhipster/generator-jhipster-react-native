@@ -3,20 +3,15 @@
  * Inserts a given bit of content to a given file at a matched location
  */
 const insertInData = (filePath, data, findPattern, content, insertAfter) => {
-  // read full file - Not a great idea if we ever touch large files
-  let newContents = '';
   // get the full line of first occurance
   const finder = new RegExp(`.*${findPattern}.*`, '');
   const matches = data.match(finder);
   // Quick error check
   if (matches === null) throw new Error(`'${findPattern}' was not found in file ${filePath}.`);
   if (insertAfter) {
-    newContents = data.replace(finder, `${matches[0]}\n${content}`);
-  } else {
-    newContents = data.replace(finder, `${content}\n${matches[0]}`);
+    return data.replace(finder, `${matches[0]}\n${content}`);
   }
-  // overwrite file with modified contents
-  return newContents;
+  return data.replace(finder, `${content}\n${matches[0]}`);
 };
 /**
  * Conditionally places a string into a file before or after another string.

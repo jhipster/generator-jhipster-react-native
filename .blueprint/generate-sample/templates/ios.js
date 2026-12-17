@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
-import { getGithubSamplesGroup } from 'generator-jhipster/testing';
+
+import { getGithubSamplesGroup } from 'generator-jhipster/ci';
 
 const { samples } = await getGithubSamplesGroup(fileURLToPath(new URL('./', import.meta.url)), 'samples');
 

@@ -11,7 +11,7 @@ import <%= entityNameCapitalized %>Actions from './<%= entityFileName %>.reducer
 <%_ if (relation.otherEntityName === 'user') { _%>
 import UserActions from '../../../shared/reducers/user.reducer'
 <%_ } else { _%>
-import <%= relation.otherEntityNameCapitalized %>Actions from '../<%= relation.otherEntityStateName %>/<%= relation.otherEntityStateName %>.reducer'
+import <%= relation.otherEntity.entityNameCapitalized %>Actions from '<%= '../'.repeat(entityFolderName.split('/').length) %><%= relation.otherEntity.entityFolderName %>/<%= relation.otherEntity.entityFileName %>.reducer'
 <%_ } _%>
 <%_ }) _%>
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
@@ -82,7 +82,7 @@ function <%= entityNameCapitalized %>EditScreen(props) {
     navigation,
     reset,
 <%_ uniqueOwnerSideRelationships.forEach((relation) => { _%>
-  getAll<%= relation.otherEntityNameCapitalizedPlural %>,
+  getAll<%= relation.otherEntity.entityNamePlural %>,
 <%_ }) _%>
 <%_ for (const otherEntity of [...new Set(relationships.filter(relation => relation.ownerSide).map(rel => rel.otherEntity))]) { _%>
   <%= otherEntity.entityInstance %>List,
@@ -113,11 +113,11 @@ function <%= entityNameCapitalized %>EditScreen(props) {
   // fetch related entities
   React.useEffect(() => {
     <%_ uniqueOwnerSideRelationships.forEach((relation) => { _%>
-    getAll<%= relation.otherEntityNameCapitalizedPlural %>();
+    getAll<%= relation.otherEntity.entityNamePlural %>();
     <%_ }) _%>
   }, [
     <%_ uniqueOwnerSideRelationships.forEach((relation) => { _%>
-    getAll<%= relation.otherEntityNameCapitalizedPlural %>,
+    getAll<%= relation.otherEntity.entityNamePlural %>,
     <%_ }) _%>
   ]);
 
@@ -261,7 +261,7 @@ const mapStateToProps = (state) => {
   return {
     <%_ /* differentRelationships.filter(relation => relation.ownerSide).forEach((relation) => { */ _%>
     <%_ uniqueOwnerSideRelationships.forEach((relation) => { _%>
-    <%= relation.otherEntityName %>List: state.<%= relation.otherEntityNamePlural %>.<%= relation.otherEntityName %>List ?? [],
+    <%= relation.otherEntityName %>List: state.<%= relation.otherEntity.entityInstancePlural %>.<%= relation.otherEntityName %>List ?? [],
     <%_ }) _%>
     <%= entityInstance %>: state.<%= entityInstancePlural %>.<%= entityInstance %>,
     fetching: state.<%= entityInstancePlural %>.fetchingOne,
@@ -275,7 +275,7 @@ const mapDispatchToProps = (dispatch) => {
   return {
     <%_ /* differentRelationships.filter(relation => relation.ownerSide).filter(relation => relation.otherEntityName !== camelCaseName).forEach((relation) => { */ _%>
     <%_ uniqueOwnerSideRelationships.filter(relation => relation.otherEntityName !== entityInstance).forEach((relation) => { _%>
-    getAll<%= relation.otherEntityNameCapitalizedPlural %>: (options) => dispatch(<%= relation.otherEntityNameCapitalized %>Actions.<%= relation.otherEntityName %>AllRequest(options)),
+    getAll<%= relation.otherEntity.entityNamePlural %>: (options) => dispatch(<%= relation.otherEntity.entityNameCapitalized %>Actions.<%= relation.otherEntityName %>AllRequest(options)),
     <%_ }) _%>
     get<%= entityNameCapitalized %>: (id) => dispatch(<%= entityNameCapitalized %>Actions.<%= entityInstance %>Request(id)),
     getAll<%= entityNamePlural %>: (options) => dispatch(<%= entityNameCapitalized %>Actions.<%= entityInstance %>AllRequest(options)),

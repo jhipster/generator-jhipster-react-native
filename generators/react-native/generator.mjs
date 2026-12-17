@@ -1,13 +1,16 @@
-import { relative } from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { relative } from 'node:path';
+
 import chalk from 'chalk';
 import BaseApplicationGenerator from 'generator-jhipster/generators/base-application';
 import { generateTestEntity } from 'generator-jhipster/generators/client/support';
 import { camelCase, kebabCase, snakeCase, startCase } from 'lodash-es';
 import semver from 'semver';
+
 import { DEFAULT_BACKEND_PATH, DEFAULT_REACT_NATIVE_APP_NAME } from '../constants.mjs';
-import files from './files.mjs';
+
 import entityFiles from './entity-files.mjs';
+import files from './files.mjs';
 import {
   appendFiles,
   getEntityFormField,
@@ -27,7 +30,8 @@ export default class extends BaseApplicationGenerator {
   reactNativeBlueprintPackageJson;
 
   constructor(args, opts, features) {
-    super(args, opts, { ...features, queueCommandTasks: true, sbsBlueprint: true, jhipster7Migration: true });
+    // The React Native app reads and updates the backend next to it, outside this generator's destination root.
+    super(args, opts, { ...features, sbsBlueprint: true, jhipster7Migration: true, allowDestinationOutsideRoot: true });
 
     if (this.options.help) return;
 
@@ -46,14 +50,9 @@ export default class extends BaseApplicationGenerator {
     if (this.options.standalone) {
       this.reactNativeConfig.appDir = false;
     }
+    // Command configs are applied after beforeQueue, which already needs appDir to bind the backend storages.
     if (this.options.appDir !== undefined) {
       this.reactNativeConfig.appDir = this.options.appDir;
-    }
-    if (this.options.baseName !== undefined) {
-      this.jhipsterConfig.baseName = this.options.baseName;
-    }
-    if (this.options.authenticationType !== undefined) {
-      this.jhipsterConfig.authenticationType = this.options.authenticationType;
     }
     if (this.options.defaults) {
       // using defaults options, detox is enabled by default
@@ -79,11 +78,9 @@ export default class extends BaseApplicationGenerator {
       this.addBackendStorages();
     }
 
-    await this.dependsOnJHipster('bootstrap-application', {
-      generatorOptions: {
-        defaultBaseName: () => DEFAULT_REACT_NATIVE_APP_NAME,
-      },
-    });
+    await this.dependsOnBootstrap('client');
+    const projectNameGenerator = await this.dependsOnJHipster('project-name');
+    projectNameGenerator.defaultBaseName = () => DEFAULT_REACT_NATIVE_APP_NAME;
     await this.dependsOnJHipster('init');
   }
 
@@ -104,7 +101,20 @@ export default class extends BaseApplicationGenerator {
         if (!this.blueprintConfig.appDir) return;
 
         try {
-          this.copyDestination('.jhipster/**', '', { fromBasePath: this.destinationPath(this.blueprintConfig.appDir) });
+          this.copyDestination('.jhipster/**', '', {
+            fromBasePath: this.destinationPath(this.blueprintConfig.appDir),
+            globOptions: { dot: true },
+          });
+        } catch {
+          // No entities.
+        }
+        try {
+          // TODO workaround mem-fs-editor bug copying from memory using glob pattern.
+          this.copyDestination(this.destinationPath(this.blueprintConfig.appDir, '.jhipster/**'), '', {
+            fromBasePath: this.destinationPath(this.blueprintConfig.appDir),
+            globOptions: { dot: true },
+            storeMatchOptions: { dot: true },
+          });
         } catch {
           // No entities.
         }
@@ -170,10 +180,15 @@ export default class extends BaseApplicationGenerator {
       fixes({ application }) {
         application.blueprintPackageVersion = application.blueprints.find(bp => bp.name === 'generator-jhipster-react-native').version;
         application.reactNativeAppNameKebabCase = kebabCase(application.baseName);
+        application.prettierFolders.push('app/**/', 'test/**/', 'e2e/**/', '.storybook/**/');
+        application.prettierExtensions.push('tsx');
       },
       dependencies({ application }) {
-        this.loadNodeDependenciesFromPackageJson(application.nodeDependencies, this.templatePath('package.json'));
-        this.loadNodeDependenciesFromPackageJson(application.nodeDependencies, this.templatePath('../resources/expo/package.json'));
+        // The blueprint's versions win over generator-jhipster's, and Expo's win over the blueprint's.
+        for (const packageJsonFile of [this.templatePath('package.json'), this.templatePath('../resources/expo/package.json')]) {
+          const { dependencies, devDependencies } = this.readResourcesPackageJson(packageJsonFile);
+          Object.assign(application.nodeDependencies, devDependencies, dependencies);
+        }
       },
       expoSdk({ application }) {
         application.expoSdk = application.nodeDependencies.expo.split('.')[0];
@@ -279,6 +294,8 @@ export default class extends BaseApplicationGenerator {
       },
       customizePackageJson({ application }) {
         const { baseName } = this.jhipsterConfig;
+        // generator-jhipster defaults to ES modules, but babel.config.js, metro.config.js and the Jest setup are CommonJS.
+        this.packageJson.set('type', 'commonjs');
         this.packageJson.merge({
           name: kebabCase(baseName),
           scripts: {
@@ -406,7 +423,7 @@ ${chalk.green(`    npm start`)}
       let variableName;
       hasManyToMany = hasManyToMany || relationship.relationshipType === 'many-to-many';
       if (relationship.otherRelationship && relationship.relationshipType === 'one-to-one' && relationship.ownerSide === true) {
-        variableName = camelCase(relationship.otherEntityNameCapitalizedPlural);
+        variableName = camelCase(relationship.otherEntity.entityInstancePlural);
         if (variableName === entityInstance) {
           variableName += 'Collection';
         }
@@ -414,30 +431,30 @@ ${chalk.green(`    npm start`)}
         const relationshipFieldNameIdCheck =
           dto === 'no' ? `!${relationshipFieldName} || !${relationshipFieldName}.id` : `!${relationshipFieldName}Id`;
 
-        query = `this.${relationship.otherEntityName}Service
-            .query({filter: '${relationship.otherEntityRelationshipName.toLowerCase()}-is-null'})
+        query = `this.${relationship.otherEntity.entityInstance}Service
+            .query({filter: '${relationship.otherEntity.entityRelationshipName.toLowerCase()}-is-null'})
             .subscribe(data => {
                 if (${relationshipFieldNameIdCheck}) {
                     this.${variableName} = data.body;
                 } else {
-                    this.${relationship.otherEntityName}Service
+                    this.${relationship.otherEntity.entityInstance}Service
                         .find(${relationshipFieldName}${dto === 'no' ? '.id' : 'Id'})
-                        .subscribe((subData: HttpResponse<${relationship.otherEntityAngularName}>) => {
+                        .subscribe((subData: HttpResponse<${relationship.otherEntity.entityAngularName}>) => {
                             this.${variableName} = [subData.body].concat(subData.body);
                         }, (error) => this.onError(error));
                 }
             }, (error) => this.onError(error));`;
       } else if (relationship.relationshipType !== 'one-to-many') {
-        variableName = camelCase(relationship.otherEntityNameCapitalizedPlural);
+        variableName = camelCase(relationship.otherEntity.entityInstancePlural);
         if (variableName === entityInstance) {
           variableName += 'Collection';
         }
-        query = `this.${relationship.otherEntityName}Service.query()
+        query = `this.${relationship.otherEntity.entityInstance}Service.query()
             .subscribe(data => { this.${variableName} = data.body; }, (error) => this.onError(error));`;
       }
       if (variableName && !queries.includes(query)) {
         queries.push(query);
-        variables.push(`${variableName}: ${relationship.otherEntityAngularName}[];`);
+        variables.push(`${variableName}: ${relationship.otherEntity.entityAngularName}[];`);
       }
     });
 

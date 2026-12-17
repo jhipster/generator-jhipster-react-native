@@ -102,7 +102,8 @@ const getEntityFormFieldAttributes = (
     //     onSubmitEditing={() => formRef.current?.submitForm()}
     //     `;
   }
-  return attributes;
+  // Drop the blank lines left between the blocks above, since the Prettier used by generator-jhipster 9 keeps them between JSX attributes.
+  return attributes.replace(/\n\s*\n/g, '\n');
 };
 
 const getEntityFormField = (field, nextField, numRelationships) => {
@@ -196,4 +197,4 @@ const getFieldValidateType = fieldType => {
   return fieldValidateType;
 };
 
-export { getEntityFormField, getEntityFormFieldType, getRelationshipFormField, getFieldValidateType };
+export { getEntityFormField, getEntityFormFieldType, getFieldValidateType, getRelationshipFormField };
