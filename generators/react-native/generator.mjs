@@ -50,6 +50,10 @@ export default class extends BaseApplicationGenerator {
     if (this.options.standalone) {
       this.reactNativeConfig.appDir = false;
     }
+    // Command configs are applied after beforeQueue, which already needs appDir to bind the backend storages.
+    if (this.options.appDir !== undefined) {
+      this.reactNativeConfig.appDir = this.options.appDir;
+    }
     if (this.options.defaults) {
       // using defaults options, detox is enabled by default
       this.reactNativeStorage.defaults({ appDir: DEFAULT_BACKEND_PATH, reactNativeDir: null, detox: true });
