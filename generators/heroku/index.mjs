@@ -1,6 +1,7 @@
-import fs from 'fs';
 import ChildProcess from 'child_process';
+import fs from 'fs';
 import util from 'util';
+
 import chalk from 'chalk';
 import HerokuGenerator from 'generator-jhipster/generators/heroku';
 

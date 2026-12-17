@@ -1,11 +1,13 @@
 import { relative } from 'node:path';
+
 import BaseApplicationGenerator from 'generator-jhipster/generators/base-application';
+
 import { DEFAULT_REACT_NATIVE_PATH, REACT_NATIVE_NAMESPACE } from '../constants.mjs';
-import command from './command.mjs';
 
 export default class extends BaseApplicationGenerator {
   constructor(args, opts, features) {
-    super(args, opts, { ...features, sbsBlueprint: true });
+    // The React Native app is written next to the backend, outside this generator's destination root.
+    super(args, opts, { ...features, sbsBlueprint: true, allowDestinationOutsideRoot: true });
   }
 
   beforeQueue() {
@@ -16,10 +18,6 @@ export default class extends BaseApplicationGenerator {
 
   get [BaseApplicationGenerator.INITIALIZING]() {
     return this.asInitializingTaskGroup({
-      async initializingTemplateTask() {
-        this.parseJHipsterArguments(command.arguments);
-        this.parseJHipsterOptions(command.options);
-      },
       loadConfigFromJHipster() {
         if (this.options.defaults || this.options.force) {
           this.blueprintStorage.defaults({ reactNativeDir: DEFAULT_REACT_NATIVE_PATH });

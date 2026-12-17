@@ -17,10 +17,10 @@ describe('SubGenerator app of reactNative JHipster blueprint', () => {
         })
         .withOptions({
           ignoreNeedlesError: true,
-          blueprint: ['react-native'],
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint()
+        .withBlueprintConfig({});
     });
 
     it('should succeed', () => {
@@ -40,11 +40,11 @@ describe('SubGenerator app of reactNative JHipster blueprint', () => {
         .withOptions({
           skipChecks: true,
           ignoreNeedlesError: true,
-          blueprint: ['react-native'],
           reactNativeDir: '../reactNative-app',
         })
-        .withJHipsterLookup()
-        .withParentBlueprintLookup();
+        .withJHipsterGenerators()
+        .withConfiguredBlueprint()
+        .withBlueprintConfig({});
     });
 
     it('should succeed', () => {

@@ -1,10 +1,12 @@
 import { asCommand } from 'generator-jhipster';
 
 export default asCommand({
-  options: {
+  configs: {
     reactNativeDir: {
       desc: 'Directory of JHipster application',
-      type: String,
+      cli: {
+        type: String,
+      },
       scope: 'blueprint',
     },
   },

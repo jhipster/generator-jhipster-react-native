@@ -1,4 +1,5 @@
 import { asCommand } from 'generator-jhipster';
+
 import { DEFAULT_ENABLE_DETOX } from '../constants.mjs';
 
 export default asCommand({
@@ -13,27 +14,40 @@ export default asCommand({
       },
       scope: 'blueprint',
     },
-  },
-  options: {
     defaults: {
       desc: 'Use default options',
-      type: String,
+      cli: {
+        type: Boolean,
+      },
+      scope: 'none',
     },
     authenticationType: {
       desc: 'Authentication type',
-      type: String,
+      cli: {
+        type: String,
+      },
+      scope: 'storage',
     },
     baseName: {
       desc: 'Base name',
-      type: String,
+      cli: {
+        type: String,
+      },
+      scope: 'storage',
     },
     appDir: {
       desc: 'Directory for JHipster application',
-      type: String,
+      cli: {
+        type: String,
+      },
+      scope: 'blueprint',
     },
     standalone: {
       desc: 'Skip backend',
-      type: Boolean,
+      cli: {
+        type: Boolean,
+      },
+      scope: 'none',
     },
   },
   import: ['jhipster:git'],

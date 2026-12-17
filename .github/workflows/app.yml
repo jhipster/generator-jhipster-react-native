@@ -33,17 +33,17 @@ jobs:
             auth_type: jwt
             dto: true
             websockets: true
-            jhipster_version: 8
+            jhipster_version: 9
           - app_type: OauthFlickrApp
             auth_type: oauth2
             dto: false
             entity_jdl: entities-flickr2.jdl
-            jhipster_version: 8
+            jhipster_version: 9
           - app_type: OauthHealthPointsApp
             auth_type: oauth2
             dto: false
             entity_jdl: entities-21points.jdl
-            jhipster_version: 8
+            jhipster_version: 9
     env:
       JHI_REACT_NATIVE_APP_NAME: ${{ matrix.app_type }}
       JHI_AUTH_TYPE: ${{ matrix.auth_type }}

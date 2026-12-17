@@ -422,7 +422,7 @@ exports[`SubGenerator reactNative of reactNative JHipster blueprint > Entity Tes
   "e2e/utils.js": {
     "stateCleared": "modified",
   },
-  "eslint.config.mjs": {
+  "eslint.config.ts": {
     "stateCleared": "modified",
   },
   "metro.config.js": {
@@ -898,7 +898,7 @@ exports[`SubGenerator reactNative of reactNative JHipster blueprint > Entity Tes
   "babel.config.js": {
     "stateCleared": "modified",
   },
-  "eslint.config.mjs": {
+  "eslint.config.ts": {
     "stateCleared": "modified",
   },
   "metro.config.js": {
@@ -1407,7 +1407,7 @@ exports[`SubGenerator reactNative of reactNative JHipster blueprint > Entity Tes
   "e2e/utils.js": {
     "stateCleared": "modified",
   },
-  "eslint.config.mjs": {
+  "eslint.config.ts": {
     "stateCleared": "modified",
   },
   "metro.config.js": {

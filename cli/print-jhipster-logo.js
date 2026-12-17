@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs';
+
 import chalk from 'chalk';
 
 const fileUrl = new URL('../package.json', import.meta.url);
