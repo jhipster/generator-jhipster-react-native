@@ -37,7 +37,7 @@ exports[`generator - github-build-matrix > with ios > should match matrix value 
       "jwt-secret-key": "ZjY4MTM4YjI5YzMwZjhjYjI2OTNkNTRjMWQ5Y2Q0Y2YwOWNmZTE2NzRmYzU3NTMwM2NjOTE3MTllOTM3MWRkMzcyYTljMjVmNmQ0Y2MxOTUzODc0MDhhMTlkMDIxMzI2YzQzZDM2ZDE3MmQ3NjVkODk3OTVmYzljYTQyZDNmMTQ=",
       "node-version": "22.14.0",
       "npm-version": "11.2.0",
-      "os": "macos-13",
+      "os": "macos-15",
       "sample": "app-oauth2",
       "sample-type": "jdl",
       "samples-group": "ios",
