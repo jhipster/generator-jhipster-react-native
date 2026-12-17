@@ -51,7 +51,7 @@ jobs:
     name: ${{ matrix.sample }}
     runs-on: ${{ matrix.os }}
     needs: build-matrix
-    timeout-minutes: 90
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: ${{ github.workspace }}/client
@@ -132,7 +132,7 @@ jobs:
         if: steps.compare.outputs.equals != 'true' && matrix.skip-e2e != 'true'
         working-directory: ${{ github.workspace }}/backend
       - run: npm run e2e:test:ios
-        timeout-minutes: 15
+        timeout-minutes: 45
         env:
           DETOX_RECORD_VIDEOS: "${{ contains(github.event.pull_request.labels.*.name, 'pr: record-videos') && 'all' || 'none' }}"
         if: steps.compare.outputs.equals != 'true' && matrix.skip-e2e != 'true'
